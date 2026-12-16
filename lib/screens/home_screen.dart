@@ -7,8 +7,6 @@ import 'authors_screen.dart';
 import 'books_screen.dart';
 import 'permissions_screen.dart';
 
-// Pantalla principal con las 3 pestañas de abajo (antes app/(tabs)/_layout.tsx).
-// Ahora es un StatelessWidget: la pestaña activa vive en el HomeController (GetX).
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -16,11 +14,8 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Get.put(HomeController());
 
-    // Obx se repinta solo cuando cambia c.currentIndex
     return Obx(
       () => Scaffold(
-        // IndexedStack enseña solo una pantalla pero mantiene vivas las demás,
-        // así no se pierde el buscador ni la lista al cambiar de pestaña.
         body: IndexedStack(
           index: c.currentIndex.value,
           children: const [
@@ -28,6 +23,12 @@ class HomeScreen extends StatelessWidget {
             AuthorsScreen(),
             PermissionsScreen(),
           ],
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () => Get.toNamed('/chat'),
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+          child: const Icon(Icons.chat),
         ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: c.currentIndex.value,
