@@ -1,7 +1,35 @@
 # Enllaç Vídeo Explicació Exercici Flutter Seminari 9: 
 https://drive.google.com/file/d/1X2PecVokhP0FDalLmb02mPnyXuyw3xPq/view?usp=sharing
 
+# Documentació:
 
+**1. Referències dels materials consultats**
+- Repositoris del seminari.
+- Els vídeos proposats.
+- Explicació de classe.
+
+**2. Detall de l'ús de la IA generativa**
+Eina i model d'IA usat: Gemini (Google).
+- **Registre d'usos:**
+- **Registre 1:** Implementació de la validació amb Joi al backend (src/middleware/Joi.ts):
+  - **Prompt literal:** Com afegeixo l'esquema de validació per als missatges del xat a Joi.ts mantenint la resta d'esquemes existents d'autors i llibres?
+  - **Incoherències detectades en la resposta:** En una primera iteració en entregar el fitxer complet per sobreescriure'l, la IA va eliminar els comentaris explicatius originals de les validacions d'autors i llibres.
+  - **Solució / adaptació manual:** Vaig revisar el fitxer, vaig demanar la versió íntegra respectant l'estructura original i vaig verificar manualment que no s'hagués perdut cap comentari ni regla de validació prèvia abans d'afegir el bloc message.create.
+
+- **Registre 2:** Creació de la pantalla del xat sense setState (lib/screens/chat_screen.dart):
+  - **Prompt literal:** Com construeixo la pantalla ChatScreen a Flutter amb un ListView.builder que alineï els missatges propis a la dreta i un botó Enviar gestionat amb Obx de GetX sense fer servir setState?
+  - **Incoherències detectades en la resposta:** La IA va assumir inicialment un nom d'usuari per defecte genèric i va plantejar el disseny sense adaptar-lo completament als estils de color centralitzats del projecte.
+  - **Solució / adaptació manual:** Vaig integrar manualment les constants de AppColors del tema de l'aplicació (AppColors.primary), vaig ajustar el comportament de SafeArea i TextField per enviar també amb onSubmitted, i vaig comprovar la reactivitat del botó amb Obx.
+
+- **Registre 3:** Integració de rutes, providers i rutes del servidor en fitxers existents (src/server.ts, lib/main.dart i lib/screens/home_screen.dart):
+  - **Prompt literal:** Quins fitxers existents del projecte he de modificar per registrar la ruta /messages a Express, i el ChatProvider i la ruta /chat a Flutter?
+  - **Incoherències detectades en la resposta:** Inicialment només es van proporcionar fragments solts de codi per inserir manualment, la qual cosa podia generar errors d'importació o de tancament de parèntesis en fitxers ja estructurats.
+  - **Solució / adaptació manual:** Vaig integrar els blocs complets verificant que a lib/main.dart el ChatProvider s'inicialitzés amb ..loadMessages(), que la ruta /chat estigués declarada abans de les rutes dinàmiques (/:id), i que a home_screen.dart el FloatingActionButton no interferís amb el NavigationBar inferior.
+
+- **Registre 4:** Resolució d'error d'execució de Flutter a la terminal de Windows:
+  - **Prompt literal:** Em surt l'error El término 'flutter' no se reconoce como nombre de un cmdlet... quan executo flutter run -d chrome a PowerShell. Com ho soluciono?
+  - **Incoherències detectades en la resposta:** La IA va suggerir com a primera opció fer servir el botó de Play de la barra superior o el selector de dispositius inferior de VS Code, però l'extensió no mostrava el selector perquè no detectava la ruta del SDK.
+  - **Solució / adaptació manual:** Vaig localitzar manualment la carpeta d'instal·lació de l'SDK de Flutter al disc local per configurar-la a la variable d'entorn PATH de Windows (i a l'opció Locate SDK de VS Code) per poder executar l'aplicació correctament.
 
 # Seminari 9: API REST para el BackOffice de Flutter
 
