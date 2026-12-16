@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
@@ -28,7 +28,7 @@ class AuthorsScreen extends StatelessWidget {
   Future<void> _deleteAuthor(Author author, AuthorsProvider provider) async {
     final confirmed = await confirmDialog(
       title: 'Confirmar Borrado',
-      message: '¿Estás seguro de que deseas eliminar al autor "${author.name}"?',
+      message: 'Â¿EstÃ¡s seguro de que deseas eliminar al autor "${author.name}"?',
     );
     if (!confirmed) return;
 

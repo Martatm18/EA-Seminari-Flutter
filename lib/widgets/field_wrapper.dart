@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
@@ -50,7 +50,7 @@ class FieldWrapper extends StatelessWidget {
   }
 }
 
-// Estilo común de los campos de texto (era styles.input en React Native)
+// Estilo comÃºn de los campos de texto (era styles.input en React Native)
 InputDecoration inputDecoration(String hint) {
   OutlineInputBorder border(Color color) => OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
-// Colores de la app (los mismos que usábamos en los StyleSheet de React Native)
+// Colores de la app (los mismos que usÃ¡bamos en los StyleSheet de React Native)
 class AppColors {
   static const primary = Color(0xFF2563EB);
   static const primaryLight = Color(0xFFEFF6FF);

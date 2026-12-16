@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
@@ -25,7 +25,7 @@ class SearchField extends StatelessWidget {
         hintText: hint,
         hintStyle: const TextStyle(color: AppColors.textSoft, fontSize: 14),
         prefixIcon: const Icon(Icons.search, color: AppColors.textSoft),
-        // botón X para borrar el texto
+        // botÃ³n X para borrar el texto
         suffixIcon: controller.text.isEmpty
             ? null
             : IconButton(

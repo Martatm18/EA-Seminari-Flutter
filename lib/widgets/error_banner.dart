@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-// Cuadro rojo con el mensaje de error (se repetía en todas las pantallas)
+// Cuadro rojo con el mensaje de error (se repetÃ­a en todas las pantallas)
 class ErrorBanner extends StatelessWidget {
   final String message;
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -11,7 +11,7 @@ import '../widgets/photo_picker_section.dart';
 class PermissionsScreen extends StatelessWidget {
   const PermissionsScreen({super.key});
 
-  // Etiqueta de color según el estado del permiso
+  // Etiqueta de color segÃºn el estado del permiso
   Widget _statusBadge(PermissionStatus? status) {
     final granted = status != null && (status.isGranted || status.isLimited);
     final denied = status != null && !granted;
@@ -57,7 +57,7 @@ class PermissionsScreen extends StatelessWidget {
     );
   }
 
-  // Botón de prueba (primary = azul relleno, si no = azul claro)
+  // BotÃ³n de prueba (primary = azul relleno, si no = azul claro)
   Widget _actionButton(String text, IconData icon, VoidCallback onTap, {bool primary = false}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -101,7 +101,7 @@ class PermissionsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             const Text(
-              'Explicación sencilla de cómo Flutter habla con el móvil para pedir permisos.',
+              'ExplicaciÃ³n sencilla de cÃ³mo Flutter habla con el mÃ³vil para pedir permisos.',
               style: TextStyle(fontSize: 14, color: AppColors.textMuted),
             ),
             const SizedBox(height: 16),
@@ -123,7 +123,7 @@ class PermissionsScreen extends StatelessWidget {
                       SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          '¿Qué son los Platform Channels y por qué pedimos permisos?',
+                          'Â¿QuÃ© son los Platform Channels y por quÃ© pedimos permisos?',
                           style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                         ),
                       ),
@@ -131,13 +131,13 @@ class PermissionsScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'En Flutter el código Dart dibuja la interfaz con su propio motor gráfico, '
-                    'pero la cámara y las fotos son cosas del sistema (Android o iOS).',
+                    'En Flutter el cÃ³digo Dart dibuja la interfaz con su propio motor grÃ¡fico, '
+                    'pero la cÃ¡mara y las fotos son cosas del sistema (Android o iOS).',
                     style: TextStyle(fontSize: 13, height: 1.4, color: Color(0xFF475569)),
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Los Platform Channels son el canal por el que Dart envía mensajes al código '
+                    'Los Platform Channels son el canal por el que Dart envÃ­a mensajes al cÃ³digo '
                     'nativo (es lo parecido al Bridge de React Native). Los paquetes '
                     'permission_handler e image_picker ya usan estos canales por nosotros: '
                     'le piden permiso al usuario y nos devuelven la respuesta.',
@@ -149,14 +149,14 @@ class PermissionsScreen extends StatelessWidget {
 
             const SizedBox(height: 20),
             const Text(
-              'Estado de los Permisos en tu Teléfono',
+              'Estado de los Permisos en tu TelÃ©fono',
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
             // Obx: el estado se actualiza solo cuando cambia el permiso
-            Obx(() => _statusRow(Icons.camera_alt, 'Cámara',
+            Obx(() => _statusRow(Icons.camera_alt, 'CÃ¡mara',
                 'Para hacer fotos de portadas o autores', c.cameraStatus.value)),
-            Obx(() => _statusRow(Icons.photo_library, 'Galería de Fotos',
-                'Para seleccionar imágenes guardadas', c.mediaLibraryStatus.value)),
+            Obx(() => _statusRow(Icons.photo_library, 'GalerÃ­a de Fotos',
+                'Para seleccionar imÃ¡genes guardadas', c.mediaLibraryStatus.value)),
 
             const SizedBox(height: 16),
             const Text(
@@ -164,12 +164,12 @@ class PermissionsScreen extends StatelessWidget {
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
-            _actionButton('1. Pedir Permiso de Cámara', Icons.verified_user_outlined, c.askCamera),
-            _actionButton('2. Pedir Permiso de Galería', Icons.verified_user_outlined, c.askGallery),
-            _actionButton('3. Abrir Cámara y Hacer Foto', Icons.camera_alt_outlined, c.openCamera,
+            _actionButton('1. Pedir Permiso de CÃ¡mara', Icons.verified_user_outlined, c.askCamera),
+            _actionButton('2. Pedir Permiso de GalerÃ­a', Icons.verified_user_outlined, c.askGallery),
+            _actionButton('3. Abrir CÃ¡mara y Hacer Foto', Icons.camera_alt_outlined, c.openCamera,
                 primary: true),
             _actionButton(
-                '4. Abrir Galería y Elegir Foto', Icons.photo_library_outlined, c.openGallery,
+                '4. Abrir GalerÃ­a y Elegir Foto', Icons.photo_library_outlined, c.openGallery,
                 primary: true),
 
             Obx(() {
@@ -179,7 +179,7 @@ class PermissionsScreen extends StatelessWidget {
                 children: [
                   const SizedBox(height: 12),
                   const Text(
-                    'Última imagen elegida',
+                    'Ãšltima imagen elegida',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 8),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../models/author.dart';
 import '../theme/app_colors.dart';
@@ -23,7 +23,7 @@ class AuthorCard extends StatelessWidget {
     required this.onTap,
   });
 
-  // Círculo con las iniciales del autor
+  // CÃ­rculo con las iniciales del autor
   Widget _avatar(double size) {
     return CircleAvatar(
       radius: size / 2,

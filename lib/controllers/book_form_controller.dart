@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
@@ -11,7 +11,7 @@ import '../services/permissions_service.dart';
 import '../utils/format.dart';
 import '../widgets/toast.dart';
 
-// GETX: toda la lógica del formulario de libro (crear y editar).
+// GETX: toda la lÃ³gica del formulario de libro (crear y editar).
 // Antes esto era el hook useForm + los useState de new.tsx / edit.tsx.
 class BookFormController extends GetxController {
   final String? bookId; // si es null estamos creando; si no, editando
@@ -40,7 +40,7 @@ class BookFormController extends GetxController {
 
   final loading = true.obs;
   final saving = false.obs;
-  final submitted = false.obs; // para enseñar el error de los autores solo tras pulsar Guardar
+  final submitted = false.obs; // para enseÃ±ar el error de los autores solo tras pulsar Guardar
   final error = ''.obs;
 
   final _permissions = PermissionsService();
@@ -115,14 +115,14 @@ class BookFormController extends GetxController {
   String? validateYear(String? value) {
     if (value == null || value.trim().isEmpty) return null; // es opcional
     final year = int.tryParse(value.trim());
-    if (year == null || year < 1450 || year > 2100) return 'Año entre 1450 y 2100';
+    if (year == null || year < 1450 || year > 2100) return 'AÃ±o entre 1450 y 2100';
     return null;
   }
 
   String? validatePages(String? value) {
     if (value == null || value.trim().isEmpty) return null;
     final pages = int.tryParse(value.trim());
-    if (pages == null || pages < 1) return 'Mínimo 1 página';
+    if (pages == null || pages < 1) return 'MÃ­nimo 1 pÃ¡gina';
     return null;
   }
 
@@ -149,7 +149,7 @@ class BookFormController extends GetxController {
       id: bookId ?? '',
       title: titleCtrl.text.trim(),
       isbn: isbnCtrl.text.trim(),
-      publisher: publisherCtrl.text.trim(), // editorial: si está vacía el servicio la quita
+      publisher: publisherCtrl.text.trim(), // editorial: si estÃ¡ vacÃ­a el servicio la quita
       authors: authors.where((a) => selectedAuthors.contains(a.id)).toList(),
       description: descriptionCtrl.text.trim(),
       publishedYear: int.tryParse(yearCtrl.text.trim()),
@@ -170,8 +170,8 @@ class BookFormController extends GetxController {
       }
       // le pedimos al provider que vuelva a cargar los libros para que la lista se actualice
       Provider.of<BooksProvider>(Get.context!, listen: false).loadBooks();
-      Get.back(); // volvemos atrás (router.back())
-      showToast(isEditing ? 'Libro actualizado correctamente' : '¡Libro creado con éxito!');
+      Get.back(); // volvemos atrÃ¡s (router.back())
+      showToast(isEditing ? 'Libro actualizado correctamente' : 'Â¡Libro creado con Ã©xito!');
     } catch (e) {
       error.value = errorMessage(e);
       saving.value = false;

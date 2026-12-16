@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../models/book.dart';
 import '../theme/app_colors.dart';
@@ -30,7 +30,7 @@ class BookCard extends StatelessWidget {
   // Portada de prueba con el id del libro (igual que en React Native)
   String _coverUrl(int w, int h) => 'https://picsum.photos/seed/${book.id}/$w/$h';
 
-  // Portada pequeña con las esquinas redondeadas
+  // Portada pequeÃ±a con las esquinas redondeadas
   Widget _cover(double w, double h, int pw, int ph) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(6),
@@ -38,7 +38,7 @@ class BookCard extends StatelessWidget {
     );
   }
 
-  // Etiqueta pequeña con el idioma
+  // Etiqueta pequeÃ±a con el idioma
   Widget _languageBadge() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -66,7 +66,7 @@ class BookCard extends StatelessWidget {
     return viewMode == ViewMode.list ? _buildList() : _buildCard();
   }
 
-  // Modo lista: portada pequeña a la izquierda y botones a la derecha
+  // Modo lista: portada pequeÃ±a a la izquierda y botones a la derecha
   Widget _buildList() {
     return Card(
       color: Colors.white,
@@ -213,7 +213,7 @@ class BookCard extends StatelessWidget {
                         children: [
                           _languageBadge(),
                           if (book.publishedYear != null) _smallText('${book.publishedYear}'),
-                          if (book.pages != null) _smallText('${book.pages} págs.'),
+                          if (book.pages != null) _smallText('${book.pages} pÃ¡gs.'),
                           if (book.price != null) _priceText(),
                         ],
                       ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
@@ -9,7 +9,7 @@ import '../services/permissions_service.dart';
 import '../utils/format.dart';
 import '../widgets/toast.dart';
 
-// GETX: lógica del formulario de autor (crear y editar).
+// GETX: lÃ³gica del formulario de autor (crear y editar).
 class AuthorFormController extends GetxController {
   final String? authorId; // si es null estamos creando
   AuthorFormController(this.authorId);
@@ -58,7 +58,7 @@ class AuthorFormController extends GetxController {
   }
 
   // Al editar, pedimos el autor y rellenamos el formulario
-  // (la contraseña no se precarga, igual que en React Native)
+  // (la contraseÃ±a no se precarga, igual que en React Native)
   Future<void> loadAuthor() async {
     try {
       final author = await AuthorService.getAuthor(authorId!);
@@ -93,21 +93,21 @@ class AuthorFormController extends GetxController {
 
   String? validateEmail(String? v) {
     if (v == null || v.trim().isEmpty) return 'El email es obligatorio';
-    if (!RegExp(r'^\S+@\S+\.\S+$').hasMatch(v.trim())) return 'Email no válido';
+    if (!RegExp(r'^\S+@\S+\.\S+$').hasMatch(v.trim())) return 'Email no vÃ¡lido';
     return null;
   }
 
   String? validatePassword(String? v) {
     if (v == null || v.isEmpty) {
-      return isEditing ? 'La contraseña es obligatoria para actualizar' : 'La contraseña es obligatoria';
+      return isEditing ? 'La contraseÃ±a es obligatoria para actualizar' : 'La contraseÃ±a es obligatoria';
     }
-    if (v.length < 8) return 'Mínimo 8 caracteres';
+    if (v.length < 8) return 'MÃ­nimo 8 caracteres';
     return null;
   }
 
   String? validateConfirm(String? v) {
-    if (v == null || v.isEmpty) return 'Repite la contraseña';
-    if (v != passwordCtrl.text) return 'Las contraseñas no coinciden';
+    if (v == null || v.isEmpty) return 'Repite la contraseÃ±a';
+    if (v != passwordCtrl.text) return 'Las contraseÃ±as no coinciden';
     return null;
   }
 
@@ -149,7 +149,7 @@ class AuthorFormController extends GetxController {
       // recargamos los autores del provider para que la lista se actualice
       Provider.of<AuthorsProvider>(Get.context!, listen: false).loadAuthors();
       Get.back();
-      showToast(isEditing ? 'Autor actualizado correctamente' : '¡Autor creado con éxito!');
+      showToast(isEditing ? 'Autor actualizado correctamente' : 'Â¡Autor creado con Ã©xito!');
     } catch (e) {
       error.value = errorMessage(e);
       saving.value = false;

@@ -1,12 +1,12 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-// Muestra una imagen elegida del móvil.
-// En web la ruta es una URL, en móvil es un archivo.
+// Muestra una imagen elegida del mÃ³vil.
+// En web la ruta es una URL, en mÃ³vil es un archivo.
 class LocalImage extends StatelessWidget {
   final String path;
   final double width;
@@ -23,7 +23,7 @@ class LocalImage extends StatelessWidget {
   }
 }
 
-// Bloque con la foto y los botones de cámara / galería.
+// Bloque con la foto y los botones de cÃ¡mara / galerÃ­a.
 // Se repite en el formulario de libros y de autores, por eso es un widget aparte.
 class PhotoPickerSection extends StatelessWidget {
   final String title;
@@ -43,8 +43,8 @@ class PhotoPickerSection extends StatelessWidget {
     required this.onPickImage,
     required this.onRemove,
     this.isAvatar = false,
-    this.cameraText = 'Tomar Foto (Cámara)',
-    this.galleryText = 'Elegir de Galería',
+    this.cameraText = 'Tomar Foto (CÃ¡mara)',
+    this.galleryText = 'Elegir de GalerÃ­a',
   });
 
   Widget _smallButton(IconData icon, String text, VoidCallback onTap) {
@@ -100,7 +100,7 @@ class PhotoPickerSection extends StatelessWidget {
           const SizedBox(height: 8),
           Row(
             children: [
-              // Si hay imagen la enseñamos, si no un hueco gris con icono
+              // Si hay imagen la enseÃ±amos, si no un hueco gris con icono
               if (imagePath != null)
                 LocalImage(path: imagePath!, width: 60, height: 80)
               else

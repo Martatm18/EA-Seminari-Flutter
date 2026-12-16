@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../theme/app_colors.dart';
 
-// Diálogo para confirmar antes de borrar (antes era ConfirmModal.tsx).
-// Devuelve true si el usuario pulsa el botón de confirmar.
+// DiÃ¡logo para confirmar antes de borrar (antes era ConfirmModal.tsx).
+// Devuelve true si el usuario pulsa el botÃ³n de confirmar.
 // Con Get.dialog no necesitamos el context.
 Future<bool> confirmDialog({
   required String title,
@@ -27,6 +27,6 @@ Future<bool> confirmDialog({
       ],
     ),
   );
-  // si cierran el diálogo tocando fuera, result es null -> false
+  // si cierran el diÃ¡logo tocando fuera, result es null -> false
   return result ?? false;
 }

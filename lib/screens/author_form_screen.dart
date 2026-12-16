@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/author_form_controller.dart';
@@ -10,7 +10,7 @@ import '../widgets/photo_picker_section.dart';
 
 // Formulario de autor. Igual que con los libros, juntamos crear y editar en un fichero:
 // si la ruta tiene :id (/authors/:id/edit) estamos editando.
-// La lógica está en AuthorFormController (GETX).
+// La lÃ³gica estÃ¡ en AuthorFormController (GETX).
 class AuthorFormScreen extends StatelessWidget {
   const AuthorFormScreen({super.key});
 
@@ -73,8 +73,8 @@ class AuthorFormScreen extends StatelessWidget {
                           title: 'Foto de Perfil (Permisos Nativos)',
                           imagePath: c.avatarPath.value,
                           isAvatar: true,
-                          cameraText: 'Tomar con Cámara',
-                          galleryText: 'Galería de Fotos',
+                          cameraText: 'Tomar con CÃ¡mara',
+                          galleryText: 'GalerÃ­a de Fotos',
                           onTakePhoto: c.takePhoto,
                           onPickImage: c.pickImage,
                           onRemove: () => c.avatarPath.value = null,
@@ -91,7 +91,7 @@ class AuthorFormScreen extends StatelessWidget {
                       ),
 
                       FieldWrapper(
-                        label: 'Correo Electrónico *',
+                        label: 'Correo ElectrÃ³nico *',
                         child: TextFormField(
                           controller: c.emailCtrl,
                           keyboardType: TextInputType.emailAddress,
@@ -101,21 +101,21 @@ class AuthorFormScreen extends StatelessWidget {
                       ),
 
                       FieldWrapper(
-                        label: 'Contraseña *',
+                        label: 'ContraseÃ±a *',
                         child: TextFormField(
                           controller: c.passwordCtrl,
                           obscureText: true, // equivale a secureTextEntry
-                          decoration: inputDecoration('Mínimo 8 caracteres'),
+                          decoration: inputDecoration('MÃ­nimo 8 caracteres'),
                           validator: c.validatePassword,
                         ),
                       ),
 
                       FieldWrapper(
-                        label: 'Confirmar Contraseña *',
+                        label: 'Confirmar ContraseÃ±a *',
                         child: TextFormField(
                           controller: c.confirmCtrl,
                           obscureText: true,
-                          decoration: inputDecoration('Repite la contraseña'),
+                          decoration: inputDecoration('Repite la contraseÃ±a'),
                           validator: c.validateConfirm,
                         ),
                       ),
@@ -124,7 +124,7 @@ class AuthorFormScreen extends StatelessWidget {
                         label: 'Nacionalidad',
                         child: TextFormField(
                           controller: c.nationalityCtrl,
-                          decoration: inputDecoration('Ej. Española, Colombiana...'),
+                          decoration: inputDecoration('Ej. EspaÃ±ola, Colombiana...'),
                         ),
                       ),
 

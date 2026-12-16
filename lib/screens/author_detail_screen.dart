@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/author_detail_controller.dart';
@@ -178,7 +178,7 @@ class AuthorDetailScreen extends StatelessWidget {
             ),
           ),
 
-          // Biografía (solo si tiene)
+          // BiografÃ­a (solo si tiene)
           if (author.biography != null && author.biography!.isNotEmpty)
             Container(
               width: double.infinity,
@@ -193,7 +193,7 @@ class AuthorDetailScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Biografía',
+                    'BiografÃ­a',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 6),

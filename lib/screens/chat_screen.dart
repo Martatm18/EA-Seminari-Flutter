@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
@@ -34,7 +34,7 @@ class ChatScreen extends StatelessWidget {
             child: chatProvider.loading
                 ? const Center(child: CircularProgressIndicator())
                 : chatProvider.messages.isEmpty
-                    ? const Center(child: Text('No hay mensajes todavía'))
+                    ? const Center(child: Text('No hay mensajes todavÃ­a'))
                     : ListView.builder(
                         padding: const EdgeInsets.all(12),
                         itemCount: chatProvider.messages.length,

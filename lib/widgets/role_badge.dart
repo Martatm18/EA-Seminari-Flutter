@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 // Etiqueta con el rol del autor (antes RoleBadge.tsx)
 class RoleBadge extends StatelessWidget {

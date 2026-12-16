@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/book_detail_controller.dart';
@@ -11,7 +11,7 @@ import '../utils/format.dart';
 class BookDetailScreen extends StatelessWidget {
   const BookDetailScreen({super.key});
 
-  // Cuadrito con título pequeño y valor (ISBN, idioma, año...)
+  // Cuadrito con tÃ­tulo pequeÃ±o y valor (ISBN, idioma, aÃ±o...)
   Widget _metaItem(String label, String value) {
     return Container(
       width: 140,
@@ -178,15 +178,15 @@ class BookDetailScreen extends StatelessWidget {
                   ),
 
                 const SizedBox(height: 16),
-                // Wrap = fila que salta de línea si no cabe (era el metaGrid)
+                // Wrap = fila que salta de lÃ­nea si no cabe (era el metaGrid)
                 Wrap(
                   spacing: 10,
                   runSpacing: 10,
                   children: [
                     _metaItem('ISBN', book.isbn),
                     _metaItem('Idioma', languageName(book.language)),
-                    if (book.publishedYear != null) _metaItem('Año', '${book.publishedYear}'),
-                    if (book.pages != null) _metaItem('Páginas', '${book.pages}'),
+                    if (book.publishedYear != null) _metaItem('AÃ±o', '${book.publishedYear}'),
+                    if (book.pages != null) _metaItem('PÃ¡ginas', '${book.pages}'),
                   ],
                 ),
 

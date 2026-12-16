@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
@@ -14,7 +14,7 @@ import '../widgets/toast.dart';
 import '../widgets/view_toggle.dart';
 
 // Comprueba si un libro coincide con el texto del buscador.
-// Como pedía el ejercicio, también se busca por editorial (publisher).
+// Como pedÃ­a el ejercicio, tambiÃ©n se busca por editorial (publisher).
 bool _matchesBook(Book book, String text) {
   final query = text.toLowerCase();
   return book.title.toLowerCase().contains(query) ||
@@ -23,7 +23,7 @@ bool _matchesBook(Book book, String text) {
       (book.description?.toLowerCase().contains(query) ?? false);
 }
 
-// Pantalla con el catálogo de libros (antes books/index.tsx).
+// Pantalla con el catÃ¡logo de libros (antes books/index.tsx).
 // Los libros vienen del PROVIDER y el buscador / la vista del controlador de GETX.
 class BooksScreen extends StatelessWidget {
   const BooksScreen({super.key});
@@ -32,7 +32,7 @@ class BooksScreen extends StatelessWidget {
   Future<void> _deleteBook(Book book, BooksProvider provider) async {
     final confirmed = await confirmDialog(
       title: 'Confirmar Borrado',
-      message: '¿Estás seguro de que deseas eliminar el libro "${book.title}"?',
+      message: 'Â¿EstÃ¡s seguro de que deseas eliminar el libro "${book.title}"?',
     );
     if (!confirmed) return;
 
@@ -54,7 +54,7 @@ class BooksScreen extends StatelessWidget {
           // Obx: se repinta cuando cambia el buscador o el modo de vista
           child: Obx(() {
             final search = ui.search.value.trim();
-            // Lista filtrada según lo que escribe el usuario (era el useMemo)
+            // Lista filtrada segÃºn lo que escribe el usuario (era el useMemo)
             final filtered = search.isEmpty
                 ? provider.books
                 : provider.books.where((b) => _matchesBook(b, search)).toList();
@@ -62,7 +62,7 @@ class BooksScreen extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Cabecera con título y botón Nuevo
+                // Cabecera con tÃ­tulo y botÃ³n Nuevo
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   child: Row(
@@ -72,7 +72,7 @@ class BooksScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Text(
-                            'Catálogo de Libros',
+                            'CatÃ¡logo de Libros',
                             style: TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.w800,
@@ -103,7 +103,7 @@ class BooksScreen extends StatelessWidget {
                 // Buscador en tiempo real
                 SearchField(
                   controller: ui.searchCtrl,
-                  hint: 'Buscar por título, ISBN, editorial...',
+                  hint: 'Buscar por tÃ­tulo, ISBN, editorial...',
                   onChanged: (value) => ui.search.value = value,
                 ),
 
@@ -115,7 +115,7 @@ class BooksScreen extends StatelessWidget {
 
                 if (provider.error.isNotEmpty) ErrorBanner(message: provider.error),
 
-                // Spinner la primera vez, después la lista
+                // Spinner la primera vez, despuÃ©s la lista
                 Expanded(
                   child: provider.loading
                       ? const Center(child: CircularProgressIndicator())
@@ -145,7 +145,7 @@ class BooksScreen extends StatelessWidget {
                                     ),
                                     Text(
                                       search.isNotEmpty
-                                          ? 'Prueba con otro término de búsqueda'
+                                          ? 'Prueba con otro tÃ©rmino de bÃºsqueda'
                                           : 'Pulsa "Nuevo" para crear uno',
                                       textAlign: TextAlign.center,
                                       style: const TextStyle(fontSize: 13, color: AppColors.textSoft),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/book_form_controller.dart';
@@ -9,9 +9,9 @@ import '../widgets/error_banner.dart';
 import '../widgets/field_wrapper.dart';
 import '../widgets/photo_picker_section.dart';
 
-// Formulario de libro. En React Native había dos ficheros (new.tsx y [id]/edit.tsx);
-// aquí uso uno solo: si la ruta tiene :id (/books/:id/edit) es EDITAR, si no es CREAR.
-// Toda la lógica está en BookFormController (GETX); esta pantalla solo dibuja.
+// Formulario de libro. En React Native habÃ­a dos ficheros (new.tsx y [id]/edit.tsx);
+// aquÃ­ uso uno solo: si la ruta tiene :id (/books/:id/edit) es EDITAR, si no es CREAR.
+// Toda la lÃ³gica estÃ¡ en BookFormController (GETX); esta pantalla solo dibuja.
 class BookFormScreen extends StatelessWidget {
   const BookFormScreen({super.key});
 
@@ -67,7 +67,7 @@ class BookFormScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 child: Form(
                   key: c.formKey,
-                  // los errores se van enseñando mientras el usuario escribe
+                  // los errores se van enseÃ±ando mientras el usuario escribe
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,17 +75,17 @@ class BookFormScreen extends StatelessWidget {
                       Text(
                         c.isEditing
                             ? 'Modifica los datos del libro'
-                            : 'Rellena los campos para añadir un libro al catálogo',
+                            : 'Rellena los campos para aÃ±adir un libro al catÃ¡logo',
                         style: const TextStyle(fontSize: 14, color: AppColors.textMuted),
                       ),
                       const SizedBox(height: 16),
 
                       Obx(() => c.error.value.isEmpty ? const SizedBox() : ErrorBanner(message: c.error.value)),
 
-                      // Foto de portada con permisos de cámara / galería
+                      // Foto de portada con permisos de cÃ¡mara / galerÃ­a
                       Obx(
                         () => PhotoPickerSection(
-                          title: 'Foto de Portada (Permisos de Cámara/Galería)',
+                          title: 'Foto de Portada (Permisos de CÃ¡mara/GalerÃ­a)',
                           imagePath: c.coverPath.value,
                           onTakePhoto: c.takePhoto,
                           onPickImage: c.pickImage,
@@ -94,11 +94,11 @@ class BookFormScreen extends StatelessWidget {
                       ),
 
                       FieldWrapper(
-                        label: 'Título *',
+                        label: 'TÃ­tulo *',
                         child: TextFormField(
                           controller: c.titleCtrl,
                           decoration: inputDecoration('Ej. Don Quijote de la Mancha'),
-                          validator: (v) => c.validateRequired(v, 'El título es obligatorio'),
+                          validator: (v) => c.validateRequired(v, 'El tÃ­tulo es obligatorio'),
                         ),
                       ),
 
@@ -112,13 +112,13 @@ class BookFormScreen extends StatelessWidget {
                         ),
                       ),
 
-                      // Campo Editorial añadido por el ejercicio
+                      // Campo Editorial aÃ±adido por el ejercicio
                       FieldWrapper(
                         label: 'Editorial (Publisher)',
                         hint: 'Nombre de la casa editorial',
                         child: TextFormField(
                           controller: c.publisherCtrl,
-                          decoration: inputDecoration('Ej. Editorial Cátedra / Planeta'),
+                          decoration: inputDecoration('Ej. Editorial CÃ¡tedra / Planeta'),
                         ),
                       ),
 
@@ -149,21 +149,21 @@ class BookFormScreen extends StatelessWidget {
                       ),
 
                       FieldWrapper(
-                        label: 'Descripción',
+                        label: 'DescripciÃ³n',
                         child: TextFormField(
                           controller: c.descriptionCtrl,
                           maxLines: 3,
-                          decoration: inputDecoration('Breve sinopsis o descripción del libro...'),
+                          decoration: inputDecoration('Breve sinopsis o descripciÃ³n del libro...'),
                         ),
                       ),
 
-                      // Año y páginas en la misma fila
+                      // AÃ±o y pÃ¡ginas en la misma fila
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Expanded(
                             child: FieldWrapper(
-                              label: 'Año de publicación',
+                              label: 'AÃ±o de publicaciÃ³n',
                               child: TextFormField(
                                 controller: c.yearCtrl,
                                 keyboardType: TextInputType.number,
@@ -175,7 +175,7 @@ class BookFormScreen extends StatelessWidget {
                           const SizedBox(width: 12),
                           Expanded(
                             child: FieldWrapper(
-                              label: 'Páginas',
+                              label: 'PÃ¡ginas',
                               child: TextFormField(
                                 controller: c.pagesCtrl,
                                 keyboardType: TextInputType.number,
@@ -224,7 +224,7 @@ class BookFormScreen extends StatelessWidget {
                       ),
 
                       FieldWrapper(
-                        label: 'Precio (€)',
+                        label: 'Precio (â‚¬)',
                         child: TextFormField(
                           controller: c.priceCtrl,
                           keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -238,7 +238,7 @@ class BookFormScreen extends StatelessWidget {
                         () => SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(
-                            // si está guardando, onPressed null desactiva el botón
+                            // si estÃ¡ guardando, onPressed null desactiva el botÃ³n
                             onPressed: c.saving.value ? null : c.submit,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.primary,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 // Aviso corto abajo de la pantalla (antes era ToastContext.tsx).
